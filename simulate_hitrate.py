@@ -1,18 +1,16 @@
-"""
-Project 1: The Speed Cache -- Phase 4 hit-rate CLI simulation.
-
-Run: python simulate_hitrate.py
-Replays a simulated sequence of page requests against the cache at a
-few different capacities and reports the hit rate for each, showing
-that hit rate improves as capacity grows.
-"""
+# Project 1: The Speed Cache - Phase 4 hit-rate CLI simulation.
+#
+# Run: python simulate_hitrate.py
+# Replays a simulated sequence of page requests against the cache at a
+# few different capacities and reports the hit rate for each, showing
+# that hit rate improves as capacity grows.
 
 import random
 
 from lru_cache import _MISSING, LRUCache
 
 
-def simulate(capacity: int, requests: list) -> float:
+def simulate(capacity, requests):
     cache = LRUCache(capacity=capacity)
     hits = 0
     for page in requests:
@@ -23,10 +21,10 @@ def simulate(capacity: int, requests: list) -> float:
     return hits / len(requests)
 
 
-def main() -> None:
+def main():
     rng = random.Random(311)
     # A Zipf-ish workload: a small set of "popular" pages requested far
-    # more often than a long tail of rare ones -- this is what makes
+    # more often than a long tail of rare ones - this is what makes
     # hit rate meaningfully improve as capacity grows, instead of being
     # flat regardless of capacity like a uniform-random workload would be.
     popular_pages = [f"page-{i}" for i in range(20)]

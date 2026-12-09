@@ -1,10 +1,8 @@
-"""
-Project 1: The Speed Cache -- full verification (unittest suite +
-concurrency stress test + hit-rate simulation sanity check).
-
-Run: python verify_project1.py
-Prints the Success Token only if every check below passes.
-"""
+# Project 1: The Speed Cache - full verification (unittest suite +
+# concurrency stress test + hit-rate simulation sanity check).
+#
+# Run: python verify_project1.py
+# Prints the Success Token only if every check below passes.
 
 import base64
 import hashlib
@@ -20,22 +18,22 @@ from simulate_hitrate import simulate
 ASSIGNMENT_ID = "PROJECT1"
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -46,14 +44,14 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def run_unittest_suite(failures: list) -> None:
+def run_unittest_suite(failures):
     loader = unittest.TestLoader()
     suite = loader.discover(start_dir=".", pattern="test_lru.py")
     runner = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0)
@@ -61,12 +59,12 @@ def run_unittest_suite(failures: list) -> None:
     check(f"unittest suite: {result.testsRun} tests run, {len(result.failures) + len(result.errors)} failed", result.wasSuccessful(), failures)
 
 
-def concurrency_stress_test(failures: list, num_threads: int = 20, ops_per_thread: int = 500) -> None:
+def concurrency_stress_test(failures, num_threads=20, ops_per_thread=500):
     cache = LRUCache(capacity=100)
     crash_flags = [False] * num_threads
     rng_seed_base = 311
 
-    def worker(worker_id: int) -> None:
+    def worker(worker_id):
         rng = random.Random(rng_seed_base + worker_id)
         try:
             for _ in range(ops_per_thread):
@@ -104,7 +102,7 @@ def concurrency_stress_test(failures: list, num_threads: int = 20, ops_per_threa
     check("post-stress: cache never exceeded its capacity", len(cache.map) <= cache.capacity, failures)
 
 
-def hitrate_sanity_check(failures: list) -> None:
+def hitrate_sanity_check(failures):
     rng = random.Random(311)
     popular_pages = [f"page-{i}" for i in range(20)]
     rare_pages = [f"page-{i}" for i in range(20, 500)]
@@ -117,8 +115,8 @@ def hitrate_sanity_check(failures: list) -> None:
     check("hit rate improves as capacity grows", large_hit_rate > small_hit_rate, failures)
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     print("Running non-concurrent unittest suite (test_lru.py)...\n")
     run_unittest_suite(failures)

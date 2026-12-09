@@ -1,10 +1,8 @@
-"""
-Project 1: The Speed Cache -- unittest suite (non-concurrent correctness).
-
-Run: python -m unittest test_lru.py
-See verify_project1.py for the full check (this suite + the
-concurrency stress test + the hit-rate simulation + the Success Token).
-"""
+# Project 1: The Speed Cache - unittest suite (non-concurrent correctness).
+#
+# Run: python -m unittest test_lru.py
+# See verify_project1.py for the full check (this suite + the
+# concurrency stress test + the hit-rate simulation + the Success Token).
 
 import unittest
 
@@ -13,7 +11,7 @@ from lru_cache import _MISSING, LRUCache
 
 class TestLRUCacheBasics(unittest.TestCase):
     def assert_invariant(self, cache):
-        """Every map entry is the exact reachable node and all links agree."""
+        # Every map entry is the exact reachable node and all links agree.
         seen = {}
         previous = cache.list.head
         node = previous.next
